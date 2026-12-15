@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>乘车出行 · 德语词汇自主练习</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1f2329; --muted:#6b7280;
+    --blue:#1d4ed8; --blue-bg:#eef4ff; --line:#e5e7eb;
+    --ok:#0f7b3f; --ok-bg:#e7f6ec; --bad:#b42318; --bad-bg:#fdeceb;
+    --warn-bg:#fff7e0; --warn-line:#f2d68a; --warn-ink:#7a5600;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); direction:ltr;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.65;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+  .rtl{direction:rtl; unicode-bidi:isolate; text-align:right}
+  header h1{font-size:20px;line-height:1.35;margin:0 0 4px}
+  header .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;
+        box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .goal h2{font-size:15px;margin:0 0 8px}
+  .goal ul{margin:0;padding-left:18px}
+  .goal li{margin:3px 0}
+  .w{background:var(--blue-bg);color:var(--blue);border-radius:6px;padding:1px 6px;font-weight:600}
+  .progress{position:sticky;top:0;z-index:5;background:rgba(245,246,248,.96);
+            -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:8px 0 10px;margin-bottom:4px}
+  .progress .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bar{height:6px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .qno{font-weight:700;font-size:14px}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+  .de{background:#f3f5f9;border-left:3px solid var(--blue);border-radius:6px;padding:8px 10px;font-size:15px}
+  .zhq{margin:9px 0;font-weight:600}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;
+       padding:10px 12px;background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+  .opt:active{transform:scale(.995)}
+  .opt .dot{width:18px;height:18px;border:2px solid #cbd5e1;border-radius:50%;flex:0 0 auto;position:relative}
+  .opt .txt{display:flex;flex-direction:column;line-height:1.35}
+  .opt .main{font-size:15px}
+  .opt .sub{font-size:12px;color:var(--muted)}
+  .opt.sel{border-color:var(--blue);background:var(--blue-bg)}
+  .opt.sel .dot{border-color:var(--blue)}
+  .opt.sel .dot:after{content:"";position:absolute;inset:3px;background:var(--blue);border-radius:50%}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .dot{border-color:var(--ok)}
+  .opt.wrongsel{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrongsel .dot{border-color:var(--bad)}
+  .opt.locked{cursor:default}
+  .mark{font-size:12px;margin-left:auto;white-space:nowrap;color:var(--muted)}
+  .fb{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+  .fb .line{margin:5px 0}
+  .fb b{color:var(--ink)}
+  .score{border-color:var(--blue);background:var(--blue-bg)}
+  .score .big{font-size:22px;font-weight:800;color:var(--blue)}
+  .notice{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+          border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .btn{flex:1;min-width:140px;border:none;border-radius:10px;padding:13px 10px;font-size:15px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+  .hidden{display:none!important}
+  .flash{animation:fl 1s ease}
+  @keyframes fl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(180,35,24,.28)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>乘车出行 · 德语词汇自主练习</h1>
+    <p class="sub">初级 A1–A2 ｜ 已学完本课 ｜ 5 道四选一 · 每题 1 分</p>
+  </header>
+
+  <section class="card goal">
+    <h2>学习目标</h2>
+    <ul>
+      <li><span class="w">einsteigen</span> 上车／登（船）：Ich steige in den Bus ein.</li>
+      <li><span class="w">umsteigen</span> 换乘：Ich steige hier um.</li>
+      <li><span class="w">aussteigen</span> 下车／下（船）：Ich steige am Bahnhof aus.</li>
+    </ul>
+  </section>
+
+  <div class="progress">
+    <div class="row"><span id="progText">已作答 0 / 5 题</span><span>乘车出行</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+
+  <div id="notice" class="notice hidden"></div>
+  <div id="scoreBox" class="card score hidden"><span class="big" id="scoreText"></span></div>
+  <div id="list"></div>
+
+  <button id="submitBtn" class="btn primary" style="width:100%;margin-top:4px">交卷</button>
+  <div id="actions" class="actions hidden">
+    <button id="wrongBtn" class="btn ghost hidden">只练错题</button>
+    <button id="allBtn" class="btn primary">全部重做</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const bank = [
+    {
+      type:"理解",
+      de:"Der Zug kommt. Ich steige in den Zug ein.",
+      zh:"句中 „steige … ein“ 表示什么动作？",
+      opts:[
+        {main:"上车", sub:"einsteigen"},
+        {main:"换乘", sub:"umsteigen"},
+        {main:"下车", sub:"aussteigen"},
+        {main:"错过", sub:"verpassen"}
+      ],
+      ans:0,
+      ok:"„Der Zug kommt“（火车来了）说明人正要登车；„in den Zug einsteigen“ 就是“上火车”，故选“上车”。",
+      no:["",
+          "“换乘”是 umsteigen，需要“从另一辆车换过来”的语境；这里只有 „Der Zug kommt“，没有先前乘坐的交通工具。",
+          "“下车”是 aussteigen，方向相反：句中是 „in den Zug“（往车里），不是 „aus dem Zug“。",
+          "“错过（车）”是 verpassen，与 „steige … ein“ 的登车动作不符。"]
+    },
+    {
+      type:"理解",
+      de:"Endstation! Alle Passagiere steigen aus.",
+      zh:"句中 „steigen … aus“ 的意思是？",
+      opts:[
+        {main:"上车", sub:"einsteigen"},
+        {main:"换乘", sub:"umsteigen"},
+        {main:"下车", sub:"aussteigen"},
+        {main:"继续乘坐", sub:"weiterfahren"}
+      ],
+      ans:2,
+      ok:"„Endstation“（终点站）意味着旅客要下车；„aussteigen“ 即“下车”。",
+      no:["“上车”是 einsteigen；终点站的语义是离开车厢，不是登车。",
+          "“换乘”是 umsteigen；句中 „Alle Passagiere“（所有乘客）都下车，没有换到另一辆车的意思。",
+          "",
+          "“继续乘坐”是 weiterfahren，与 „Endstation“ 明确表示行程结束相矛盾。"]
+    },
+    {
+      type:"情境辨析",
+      de:"Ich fahre mit dem Bus 5. An der nächsten Haltestelle muss ich in den Bus 12 ______.",
+      zh:"空格处应填入哪个动词？",
+      opts:[
+        {main:"einsteigen", sub:"上车"},
+        {main:"umsteigen", sub:"换乘"},
+        {main:"aussteigen", sub:"下车"},
+        {main:"warten", sub:"等待"}
+      ],
+      ans:1,
+      ok:"已经在 5 路车上，要在下一站改乘 12 路车；这种“由一辆车换到另一辆车”正是 umsteigen。",
+      no:["einsteigen 只表示“上车”，无法体现“从 5 路换成 12 路”这一更换含义；在此语境下 umsteigen 更准确。",
+          "",
+          "aussteigen 是“下车”；这里的目的不是下车，而是继续坐另一辆车到目的地。",
+          "warten 是“等待”；句中 „in den Bus 12“ 搭配的是具体车辆，语义是换乘而非原地等候。"]
+    },
+    {
+      type:"情境辨析",
+      de:"Der Zug hält am Hauptbahnhof. Ich ______, weil ich hier wohne.",
+      zh:"空格处应填入哪个动词短语？",
+      opts:[
+        {main:"steige … ein", sub:"上车"},
+        {main:"steige … um", sub:"换乘"},
+        {main:"fahre … weiter", sub:"继续乘坐"},
+        {main:"steige … aus", sub:"下车"}
+      ],
+      ans:3,
+      ok:"„weil ich hier wohne“（我住在这里）说明要在这一站离开车厢；„aussteigen“ 表示“下车”。",
+      no:["„einsteigen“ 是上车；火车已到站且 „weil ich hier wohne“，不是登车。",
+          "„umsteigen“ 是换乘；句中没有要换另一辆车，而是到达了自己的目的地。",
+          "„weiterfahren“ 是继续乘坐，与 „weil ich hier wohne“ 直接矛盾。",
+          ""]
+    },
+    {
+      type:"迁移·新场景",
+      de:"Die Fähre wartet am Hafen. Wir ______ in die Fähre.",
+      zh:"港口新场景：空格处应填入哪个动词短语？",
+      opts:[
+        {main:"steigen … ein", sub:"登船／上车"},
+        {main:"steigen … um", sub:"换乘"},
+        {main:"steigen … aus", sub:"下船"},
+        {main:"bleiben", sub:"停留"}
+      ],
+      ans:0,
+      ok:"„Die Fähre wartet am Hafen“（渡轮在港口等候），人往 „in die Fähre“ 里去；einsteigen 不仅用于上车，也可用于登船，故选它。",
+      no:["",
+          "„umsteigen“ 是从一种交通工具换到另一种；句中没有先前乘坐的工具，只是登船。",
+          "„aussteigen“ 是下来；„in die Fähre“（往船里）方向相反，不是下船。",
+          "„bleiben“ 是停留；„steigen … in die Fähre“ 是进入渡轮的动作，不是原地不动。"]
+    }
+  ];
+
+  let order = bank.map((_,i)=>i);
+  let answers = {};
+  let submitted = false;
+  let mode = "all";
+
+  const $ = s => document.querySelector(s);
+  const list = $("#list");
+
+  function render(scrollToScore){
+    const n = order.length;
+    const answered = order.filter(i=>answers[i]!==undefined).length;
+    $("#progText").textContent = "已作答 " + answered + " / " + n + " 题" + (mode==="wrong" ? "（错题重练）" : "");
+    $("#barFill").style.width = (n ? (answered/n*100) : 0) + "%";
+
+    let html = "";
+    order.forEach((idx,pos)=>{
+      const q = bank[idx];
+      html += '<section class="card" id="q-'+idx+'">'
+            + '<div class="qhead"><span class="qno">第 '+(pos+1)+' 题</span><span class="tag">'+q.type+'</span></div>'
+            + '<div class="de" lang="de">'+q.de+'</div>'
+            + '<div class="zhq" lang="zh-CN">'+q.zh+'</div>'
+            + '<div class="opts">';
+
+      q.opts.forEach((o,j)=>{
+        let cls = "opt";
+        if(answers[idx]===j) cls += " sel";
+        if(submitted){
+          cls += " locked";
+          if(j===q.ans) cls += " correct";
+          else if(answers[idx]===j) cls += " wrongsel";
+        }
+        const mark = submitted ? '<span class="mark">'+(j===q.ans?"✔ 正确答案":(answers[idx]===j?"✘ 你选":""))+'</span>' : "";
+        html += '<div class="'+cls+'" data-q="'+idx+'" data-i="'+j+'">'
+              + '<span class="dot"></span>'
+              + '<span class="txt"><span class="main">'+o.main+'</span><span class="sub">'+o.sub+'</span></span>'
+              + mark + '</div>';
+      });
+      html += "</div>";
+
+      if(submitted){
+        const picked = answers[idx]===undefined ? "未作答" : q.opts[answers[idx]].main+" · "+q.opts[answers[idx]].sub;
+        html += '<div class="fb" lang="zh-CN">'
+              + '<div class="line"><b>正确答案：</b>'+q.opts[q.ans].main+' · '+q.opts[q.ans].sub+'</div>'
+              + '<div class="line"><b>你选择了：</b>'+picked+'</div>'
+              + '<div class="line"><b>正确依据：</b>'+q.ok+'</div>'
+              + q.no.filter(Boolean).map(x=>'<div class="line">· '+x+'</div>').join("")
+              + '</div>';
+      }
+      html += "</section>";
+    });
+    list.innerHTML = html;
+    bindOptions();
+
+    if(submitted){
+      const score = order.filter(i=>answers[i]===bank[i].ans).length;
+      const wrong = order.filter(i=>answers[i]!==bank[i].ans);
+      $("#scoreBox").classList.remove("hidden");
+      $("#scoreText").textContent = "得分：" + score + " / " + n + "（本题型每题 1 分）";
+      $("#submitBtn").classList.add("hidden");
+      $("#actions").classList.remove("hidden");
+      $("#wrongBtn").classList.toggle("hidden", wrong.length===0);
+      $("#wrongBtn").textContent = "只练错题（"+wrong.length+" 题）";
+      if(scrollToScore) $("#scoreBox").scrollIntoView({behavior:"smooth",block:"start"});
+    }else{
+      $("#scoreBox").classList.add("hidden");
+      $("#submitBtn").classList.remove("hidden");
+      $("#actions").classList.add("hidden");
+      $("#notice").classList.add("hidden");
+    }
+  }
+
+  function bindOptions(){
+    list.querySelectorAll(".opt").forEach(function(el){
+      el.addEventListener("click",function(){
+        if(submitted) return;
+        const y = window.scrollY;
+        answers[+el.dataset.q] = +el.dataset.i;
+        $("#notice").classList.add("hidden");
+        render(false);
+        window.scrollTo(0,y);
+      });
+    });
+  }
+
+  $("#submitBtn").addEventListener("click",function(){
+    const miss = order.filter(i=>answers[i]===undefined);
+    if(miss.length){
+      const nums = order.map((idx,p)=>answers[idx]===undefined ? (p+1) : null).filter(Boolean);
+      $("#notice").textContent = "还有 "+miss.length+" 题未作答：第 "+nums.join("、")+" 题。请先作答再交卷。";
+      $("#notice").classList.remove("hidden");
+      const el = document.getElementById("q-"+miss[0]);
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    $("#notice").classList.add("hidden");
+    submitted = true;
+    render(true);
+  });
+
+  $("#wrongBtn").addEventListener("click",function(){
+    order = order.filter(i=>answers[i]!==bank[i].ans);
+    answers = {}; submitted = false; mode = "wrong";
+    window.scrollTo({top:0,behavior:"smooth"});
+    render(false);
+  });
+
+  $("#allBtn").addEventListener("click",function(){
+    order = bank.map((_,i)=>i);
+    answers = {}; submitted = false; mode = "all";
+    window.scrollTo({top:0,behavior:"smooth"});
+    render(false);
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
